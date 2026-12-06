@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hddfail"
+version = "0.1.0"
+description = "Backblaze HDD failure prediction (SMART-based classification)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

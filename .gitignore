@@ -1,0 +1,46 @@
+# ---- 데이터 (용량이 커서 업로드하지 않음, README의 "데이터 받기" 참고) ----
+data/*
+!data/README.md
+*.zip
+*.parquet
+*.feather
+*.pkl
+*.joblib
+
+# ---- 수업 자료 (저작권: 배포하지 않음) ----
+project.pdf
+course/
+
+# ---- 비밀 정보 / 로컬 설정 ----
+.env
+.env.*
+*.pem
+*.key
+secrets*
+credentials*
+.claude/settings.local.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- 편집기 / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 실험 중간 산출물 (큰 파일) ----
+results/cache/
+results/models/
+*.log
