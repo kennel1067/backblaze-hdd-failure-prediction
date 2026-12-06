@@ -1,0 +1,2 @@
+variant,pr_auc,roc_auc,recall_at_rule,precision_at_rule,test_rows_unseen_model,seconds
+lgbm + model_name,0.046991872597223816,0.9099635644941789,0.7568253968253968,0.0017619764882566928,0.018207472003317876,264
