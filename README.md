@@ -50,8 +50,12 @@ python scripts/download_data.py 2025Q1 2025Q4  # 일부 구간만
 ### 3. 전처리 (zip → 하루 단위 parquet)
 
 ```bash
-python -m hddfail.extract    # 구현 예정: data/daily/ 생성
+python -m hddfail.extract --workers 12   # 1,277일 → data/daily/YYYY-MM-DD.parquet (약 15GB, 수 분)
 ```
+
+- 3.5인치 HDD 데이터 디스크만 남깁니다(SSD·2.5인치 부팅용 제외, 모델명 표기 통일: `src/hddfail/drives.py`).
+- 메타 10개 + SMART raw 34개 열만 저장하고, 열이 없던 시기(2023 상반기 위치 정보 등)는 NaN으로 채워 모든 날의 스키마를 맞춥니다.
+- 중간에 멈춰도 다시 실행하면 남은 날짜만 처리합니다. `data/manifest.csv`(날짜별 행·고장 수)와 `data/failures.parquet`(전체 고장 목록)도 함께 만듭니다.
 
 ### 4. 노트북 실행 (순서대로)
 

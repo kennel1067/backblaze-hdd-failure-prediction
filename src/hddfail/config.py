@@ -40,6 +40,13 @@ SPECIFIC_SMART = [2, 8, 22, 23, 24, 187, 188, 189, 190, 191, 195, 196, 220, 222,
 DELTA_SMART = [5, 10, 187, 188, 197, 198, 199]
 DELTA_DAYS = 7
 
+# ---- 추출할 SMART raw (위 목록 전부 + 참고용 1·7). 재추출을 피하려고 조금 넉넉히 뽑음 ----
+EXTRACT_SMART = sorted(set(COMMON_SMART + SPECIFIC_SMART + RULE_SMART + DELTA_SMART + [1, 7]))
+
+# ---- 추출할 메타데이터 ----
+META_COLS = ["date", "serial_number", "model", "capacity_bytes", "failure",
+             "datacenter", "cluster_id", "vault_id", "pod_id", "pod_slot_num"]
+
 # ---- 하루 점검 예산 (상위 N대 포착률) ----
 TOP_N = [10, 50, 100, 500, 1000]
 
