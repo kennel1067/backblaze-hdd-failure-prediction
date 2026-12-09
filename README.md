@@ -118,7 +118,7 @@ pip로 받는 LightGBM은 GPU 학습이 빠진 빌드라 XGBoost로 대신했습
 ├─ data/          원본 zip·추출 parquet (Git 제외, data/README.md 참고)
 ├─ docs/          선행연구 정리(related_work.md), 모델 목록(model_inventory.csv)
 ├─ notebooks/     분석 노트북 01~08
-├─ report/        최종 보고서·발표 자료 PDF
+├─ report/        최종 보고서·발표 자료 (로컬 전용, 저장소에 포함하지 않음)
 ├─ results/       그림(figures/)·표(tables/)
 ├─ scripts/       데이터 다운로드 스크립트
 ├─ src/hddfail/   공용 코드 (설정, 추출, 라벨, 변수, 샘플링, 모델, 평가)
