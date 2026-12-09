@@ -43,4 +43,6 @@ desktop.ini
 # ---- 실험 중간 산출물 (큰 파일) ----
 results/cache/
 results/models/
+results_gpu/cache/
+results_gpu/models/
 *.log

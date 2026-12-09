@@ -1,0 +1,6 @@
+# GPU 판(src/hddfail_gpu) 추가 패키지. NVIDIA GPU + CUDA 12.8 이상 드라이버 필요 (RTX 50 시리즈 확인).
+# 먼저 requirements.txt 설치 후:
+#   pip install -r requirements-gpu.txt --extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements.txt
+torch>=2.7
+xgboost>=3.0
