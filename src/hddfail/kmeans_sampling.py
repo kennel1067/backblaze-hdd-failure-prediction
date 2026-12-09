@@ -144,8 +144,6 @@ def main():
                     row = {"method": method, "ratio": ratio_name, "algo": algo, "seed": seed, "n_train": len(tr),
                            "neg_rule_signal_rate": hard, "seconds": round(time.time() - t, 1),
                            **metrics.evaluate(test.date, test.y, s, rule)}
-                    for n in [100, 1000]:
-                        row[f"cap{n}"] = metrics.topk_per_day(test.date, test.y, s, n)[0] / test.y.sum()
                     done = pd.concat([done, pd.DataFrame([row])], ignore_index=True)
                     done.to_csv(TABLE, index=False)
                     log(f"{ratio_name} {method} seed{seed} {algo}: AP {row['pr_auc']:.4f} ({row['seconds']}s)")

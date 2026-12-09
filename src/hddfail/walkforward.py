@@ -21,7 +21,6 @@ from hddfail.final import CACHE, cols_for, log
 
 ALGOS = ["lgbm", "lr"]
 QUARTERS = pd.period_range("2024Q1", "2026Q2", freq="Q")
-TOPN = [10, 50, 100, 500, 1000]
 TABLE = config.TABLE_DIR / "walkforward.csv"
 
 
@@ -38,11 +37,7 @@ def quarter_rows(q, te, scores) -> list[dict]:
     common = {"quarter": str(q), "n_rows": len(te), "n_days": te.date.nunique(), "n_pos": int(y.sum()), "base_rate": base}
     rows = [{**common, "algo": "rule", **metrics.rule_point(y, rule), "alarm_rate": rule.mean()}]
     for algo, s in scores.items():
-        r = {**common, "algo": algo, **metrics.evaluate(d, y, s, rule)}
-        for n in TOPN:
-            tp, na = metrics.topk_per_day(d, y, s, n)
-            r[f"cap{n}"], r[f"prec{n}"] = tp / y.sum(), tp / na
-        rows.append(r)
+        rows.append({**common, "algo": algo, **metrics.evaluate(d, y, s, rule)})
     for r in rows:
         r["lift"] = r["pr_auc"] / base
     return rows

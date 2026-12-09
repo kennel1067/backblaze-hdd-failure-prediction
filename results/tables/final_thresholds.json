@@ -1,12 +1,7 @@
 {
   "rule_alarm_rate_valid": 0.07700766410328586,
-  "disks_per_day_valid": 320030.9166666667,
   "lgbm_rule_matched": 0.00015699179384961605,
-  "lgbm_budget100": 0.11934559395627536,
   "rf_rule_matched": 0.0005614317361133044,
-  "rf_budget100": 0.09744657727265948,
   "lr_rule_matched": 0.0002601209629508373,
-  "lr_budget100": 0.14994037271931326,
-  "kmeans_rule_matched": 3.4536469900699425,
-  "kmeans_budget100": 18.36811267792082
+  "kmeans_rule_matched": 3.4536469900699425
 }

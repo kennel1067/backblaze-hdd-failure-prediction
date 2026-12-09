@@ -47,7 +47,4 @@ EXTRACT_SMART = sorted(set(COMMON_SMART + SPECIFIC_SMART + RULE_SMART + DELTA_SM
 META_COLS = ["date", "serial_number", "model", "capacity_bytes", "failure",
              "datacenter", "cluster_id", "vault_id", "pod_id", "pod_slot_num"]
 
-# ---- 하루 점검 예산 (상위 N대 포착률) ----
-TOP_N = [10, 50, 100, 500, 1000]
-
 SEED = 42

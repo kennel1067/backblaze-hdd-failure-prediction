@@ -2,7 +2,7 @@
 
 - 주 평가: 04의 최종 모델(학습 ~2025-06)과 검증 세트 임계값을 **그대로** 2026-04 ~ 06에 적용 (한 번만 평가)
 - 보조: LightGBM을 2023-01 ~ 2026-03(학습+검증+테스트)으로 다시 학습해 같은 구간 평가
-        → 최신 데이터로 다시 학습하면 얼마나 나아지나 (임계값이 없으므로 PR-AUC·상위 N대만 비교)
+        → 최신 데이터로 다시 학습하면 얼마나 나아지나 (임계값이 없으므로 PR-AUC·규칙과 같은 경보 수 재현율로 비교)
 
 실행:  python -m hddfail.realtest       (단계별 캐시)
 산출물: results/cache/real_weekly_scores.parquet, real_daily_scores.parquet, results/models/real_lgbm_retrain.joblib

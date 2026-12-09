@@ -58,18 +58,16 @@ def score_frame(ms, df, algos=ALGOS):
 
 
 def thresholds(ms, valid):
-    """검증 세트에서 임계값 결정: (1) 규칙과 같은 경보 비율, (2) 하루 100대 예산."""
+    """검증 세트에서 임계값 결정: 규칙과 같은 경보 비율이 되도록."""
     p = config.TABLE_DIR / "final_thresholds.json"
     if p.exists():
         return json.loads(p.read_text())
     v = score_frame(ms, valid)
     rule_rate = v["rule"].mean()
-    per_day = v.groupby("date").size().mean()
-    th = {"rule_alarm_rate_valid": float(rule_rate), "disks_per_day_valid": float(per_day)}
+    th = {"rule_alarm_rate_valid": float(rule_rate)}
     for algo in ALGOS:
         s = v[f"s_{algo}"]
         th[f"{algo}_rule_matched"] = float(s.quantile(1 - rule_rate))
-        th[f"{algo}_budget100"] = float(s.quantile(1 - 100 / per_day))
     p.write_text(json.dumps(th, indent=2))
     return th
 
